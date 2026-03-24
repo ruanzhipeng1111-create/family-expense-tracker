@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>家庭开销统计系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Family Finance Dashboard</p>
+          <h1>家庭开销统计系统</h1>
+          <p class="hero-copy">
+            记录旅游、水电、餐饮、交通等家庭支出，查看预算执行情况、月度汇总和分类分布。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="seedDataBtn" class="secondary-button">载入示例数据</button>
+          <button id="resetDataBtn" class="danger-button">清空全部数据</button>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="panel form-panel">
+          <div class="panel-header">
+            <h2>新增记录</h2>
+            <p>支持收入、支出、预算和备注管理。</p>
+          </div>
+          <form id="expenseForm" class="expense-form">
+            <label>
+              日期
+              <input type="date" id="date" required />
+            </label>
+            <label>
+              类型
+              <select id="type" required>
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+              </select>
+            </label>
+            <label>
+              分类
+              <select id="category" required></select>
+            </label>
+            <label>
+              金额
+              <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required />
+            </label>
+            <label>
+              支付方式
+              <select id="paymentMethod">
+                <option value="支付宝">支付宝</option>
+                <option value="微信">微信</option>
+                <option value="银行卡">银行卡</option>
+                <option value="现金">现金</option>
+              </select>
+            </label>
+            <label>
+              家庭成员
+              <input type="text" id="member" placeholder="例如：爸爸 / 全家" />
+            </label>
+            <label class="full-width">
+              备注
+              <textarea id="note" rows="3" placeholder="补充说明"></textarea>
+            </label>
+            <button type="submit" class="primary-button">保存记录</button>
+          </form>
+        </section>
+
+        <section class="panel summary-panel">
+          <div class="panel-header">
+            <h2>本月概览</h2>
+            <p>自动汇总本月收入、支出、结余和预算状态。</p>
+          </div>
+          <div id="summaryCards" class="summary-cards"></div>
+          <div class="budget-section">
+            <div class="budget-header">
+              <h3>分类预算</h3>
+              <button id="saveBudgetBtn" class="secondary-button">保存预算</button>
+            </div>
+            <div id="budgetList" class="budget-list"></div>
+          </div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <h2>分类统计</h2>
+            <p>查看每个分类在当月开销中的占比。</p>
+          </div>
+          <div id="categoryChart" class="chart-stack"></div>
+          <div id="categoryLegend" class="legend-list"></div>
+        </section>
+
+        <section class="panel trend-panel">
+          <div class="panel-header">
+            <h2>月度趋势</h2>
+            <p>对比最近 6 个月的收入与支出变化。</p>
+          </div>
+          <div id="trendChart" class="trend-chart"></div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <h2>记录列表</h2>
+            <p>支持按月份、类型、分类和关键字筛选。</p>
+          </div>
+          <div class="filter-bar">
+            <label>
+              月份
+              <input type="month" id="filterMonth" />
+            </label>
+            <label>
+              类型
+              <select id="filterType">
+                <option value="all">全部</option>
+                <option value="expense">支出</option>
+                <option value="income">收入</option>
+              </select>
+            </label>
+            <label>
+              分类
+              <select id="filterCategory">
+                <option value="all">全部</option>
+              </select>
+            </label>
+            <label class="search-label">
+              搜索
+              <input type="search" id="searchText" placeholder="备注 / 成员 / 支付方式" />
+            </label>
+            <button id="exportBtn" class="secondary-button">导出 CSV</button>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>类型</th>
+                  <th>分类</th>
+                  <th>金额</th>
+                  <th>支付方式</th>
+                  <th>成员</th>
+                  <th>备注</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="recordRowTemplate">
+      <tr>
+        <td data-key="date"></td>
+        <td data-key="type"></td>
+        <td data-key="category"></td>
+        <td data-key="amount"></td>
+        <td data-key="paymentMethod"></td>
+        <td data-key="member"></td>
+        <td data-key="note"></td>
+        <td>
+          <button class="table-action" data-action="delete">删除</button>
+        </td>
+      </tr>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
